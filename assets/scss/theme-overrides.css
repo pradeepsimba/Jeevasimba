@@ -11,7 +11,7 @@
    ========================================================================== */
 
 :root {
-  --primary: #6366f1;
+  --primary: #5d5fef;
   --primary-hover: #4f46e5;
   --primary-light: rgba(99, 102, 241, 0.08);
   --primary-glow: rgba(99, 102, 241, 0.25);
@@ -24,8 +24,8 @@
   --border-light: #f1f5f9;
 
   --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --text-muted: #94a3b8;
+  --text-secondary: #526077;
+  --text-muted: #5f6b80;
 
   --danger: #ef4444;
   --success: #22c55e;
@@ -173,13 +173,13 @@ h1, h2, h3, h4, h5, h6,
 .sidebar .nav li.active > a,
 .off-canvas-sidebar .nav li.active > a {
   background: var(--primary-light) !important;
-  color: var(--primary) !important;
+  color: var(--primary-text) !important;
   font-weight: 600;
   box-shadow: none;
 }
 .sidebar .nav li.active > a i,
 .off-canvas-sidebar .nav li.active > a i {
-  color: var(--primary) !important;
+  color: var(--primary-text) !important;
   opacity: 1;
 }
 /* Now UI draws the active state via an :before bar on the <a> — hide it. */
@@ -244,7 +244,7 @@ h1, h2, h3, h4, h5, h6,
   color: var(--text-secondary) !important;
 }
 .theme-toggle button.dark { color: var(--warning) !important; }
-.theme-toggle button.light { color: var(--primary) !important; }
+.theme-toggle button.light { color: var(--primary-text) !important; }
 
 /* ── Cards ──────────────────────────────────────────────────────────────── */
 /* Border/shadow live in the body.card-shadow / body.card-bordered blocks below
@@ -338,7 +338,7 @@ body.card-shadow .card:hover {
 }
 .dropdown-menu .dropdown-item:hover {
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* ── Panel header (dashboard hero strip) → flatten the template gradient ── */
@@ -348,8 +348,8 @@ body.card-shadow .card:hover {
 }
 
 /* ── Links ──────────────────────────────────────────────────────────────── */
-a { color: var(--primary); }
-a:hover { color: var(--primary-hover); }
+a { color: var(--primary-text); }
+a:hover { color: var(--text-primary); }
 
 /* ============================================================================
    Settings-panel-driven variants (see theme-settings.ts / settings-panel).
@@ -366,7 +366,7 @@ body.dark-mode {
   --border-light: #2b3a52;
   --text-primary: #f1f5f9;
   --text-secondary: #a0aec0;
-  --text-muted: #718096;
+  --text-muted: #8b99ad;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.35), 0 2px 4px -2px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.45), 0 4px 8px -4px rgba(0, 0, 0, 0.3);
@@ -376,25 +376,34 @@ body.dark-mode {
 body.dark-mode .table { color: var(--text-primary); }
 
 /* ── Sidebar: mini (icon rail, no text labels) ───────────────────────────── */
-body.sidebar-mini .sidebar,
-body.sidebar-mini .off-canvas-sidebar {
-  width: 80px;
-}
-body.sidebar-mini .sidebar .logo .simple-text.logo-normal,
-body.sidebar-mini .sidebar .nav li > a p {
-  display: none;
-}
-body.sidebar-mini .sidebar .nav li > a {
-  display: flex;
-  justify-content: center;
-  margin: 4px 10px;
-  padding: 10px;
-}
-body.sidebar-mini .main-panel {
-  /* Now UI's own .main-panel width is normally driven by the template's own sidebar-width SCSS
-     variable, not overridable from here without touching the vendored partials - min-width keeps
-     content from being cramped against the narrower rail at typical desktop widths instead. */
-  margin-left: 80px;
+/* Desktop only: on phones the sidebar is a full-width drawer with labels. */
+@media (min-width: 992px) {
+  body.sidebar-mini .sidebar,
+  body.sidebar-mini .off-canvas-sidebar,
+  body.sidebar-mini .sidebar .sidebar-wrapper {
+    width: 80px;
+  }
+  /* as tall as the navbar, so the divider runs below the logo tile and lines up with the navbar border */
+  body.sidebar-mini .sidebar .logo { min-height: 69px; }
+  body.sidebar-mini .sidebar .logo .simple-text.logo-normal,
+  body.sidebar-mini .sidebar .nav li > a p {
+    display: none;
+  }
+  body.sidebar-mini .sidebar .nav li > a {
+    display: flex;
+    justify-content: center;
+    margin: 4px 10px;
+    padding: 10px;
+  }
+  body.sidebar-mini .sidebar .nav li > a i {
+    float: none;
+    margin: 0;
+  }
+  body.sidebar-mini .main-panel {
+    /* the template sizes the floated panel as 100% - 260px */
+    width: calc(100% - 80px);
+    margin-left: 80px;
+  }
 }
 
 /* ── Card style: border (flat, no shadow, visible outline instead) ──────── */
@@ -516,6 +525,10 @@ body.ui-glass .video-url-input {
   border-color: var(--glass-border-soft) !important;
   box-shadow: var(--glass-shine) !important;
 }
+/* Light glass: the near-white field border vanished on a white card, so fields had no visible edge. */
+body.ui-glass:not(.dark-mode) .form-control:not(:focus),
+body.ui-glass:not(.dark-mode) .search-bar:not(:focus-within),
+body.ui-glass:not(.dark-mode) .video-url-input:not(:focus) { border-color: var(--border) !important; }
 body.ui-glass .form-control:focus,
 body.ui-glass .search-bar:focus-within {
   background: rgba(255, 255, 255, 0.50) !important;
@@ -548,6 +561,31 @@ body.dark-mode.ui-glass .modern-list-item:hover {
 body.ui-glass .badge-chip {
   background: rgba(255, 255, 255, 0.30) !important;
   border-color: var(--glass-border-soft) !important;
+}
+/* The light tint above turns grey on the dark glass and the badge text fails contrast. */
+body.dark-mode.ui-glass .badge-chip {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+/* White buttons and badges on white glass need an edge. */
+body.ui-glass:not(.dark-mode) .btn-modern-outline,
+body.ui-glass:not(.dark-mode) .btn-modern-outline:hover:not(:disabled),
+body.ui-glass:not(.dark-mode) .btn-icon-file,
+body.ui-glass:not(.dark-mode) .btn-icon-file:hover,
+body.ui-glass:not(.dark-mode) .badge-chip {
+  border-color: var(--border) !important;
+}
+/* The see-through drawer turns grey over the dimmed page and its labels fail contrast. */
+body.ui-glass:not(.dark-mode) .settings-drawer {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+/* The faint glass border leaves the logout button without an edge. */
+body.ui-glass .btn.btn-outline-danger {
+  border-color: var(--danger) !important;
+}
+/* Their resting backgrounds beat the red hover fill, leaving a white icon on a pale button. */
+body.ui-glass .btn.btn-outline-danger:hover,
+body.ui-neumorphism .btn.btn-outline-danger:hover {
+  background: var(--danger) !important;
 }
 
 /* Settings FAB/drawer + scrollbar */
@@ -582,7 +620,7 @@ body.ui-neumorphism {
   --border: rgba(170, 184, 204, 0.28) !important;
   --text-primary: #1e293b !important;
   --text-secondary: #475569 !important;
-  --text-muted: #7a92aa !important;
+  --text-muted: #52647c !important;
 }
 body.dark-mode.ui-neumorphism {
   --neu-bg:     #1e2535;
@@ -598,8 +636,8 @@ body.dark-mode.ui-neumorphism {
   --surface-hover: #222d40 !important;
   --border: rgba(20, 29, 44, 0.60) !important;
   --text-primary: #c8d5e8 !important;
-  --text-secondary: #8a9bb4 !important;
-  --text-muted: #546476 !important;
+  --text-secondary: #a3b3ca !important;
+  --text-muted: #8b9bb2 !important;
 }
 body.ui-neumorphism,
 body.ui-neumorphism .wrapper,
@@ -645,6 +683,11 @@ body.ui-neumorphism .sidebar .nav li.active > a,
 body.ui-neumorphism .off-canvas-sidebar .nav li.active > a {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
   box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.22), 0 4px 16px var(--primary-glow) !important;
+  color: #fff !important;
+}
+/* The icon has its own colour rule; on the filled pill it must be white like the label. */
+body.ui-neumorphism .sidebar .nav li.active > a i,
+body.ui-neumorphism .off-canvas-sidebar .nav li.active > a i {
   color: #fff !important;
 }
 body.ui-neumorphism .sidebar .nav li > a:hover:not(.active) {
@@ -844,7 +887,7 @@ html[dir="rtl"] .settings-fab {
   color: var(--text-secondary);
   border: 1.5px solid var(--border);
 }
-.btn-modern-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+.btn-modern-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-text); background: var(--primary-light); }
 
 /* File-picker styled as a button (wraps a visually-hidden <input type="file">) */
 .btn-icon-file {
@@ -862,7 +905,7 @@ html[dir="rtl"] .settings-fab {
   transition: border-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
-.btn-icon-file:hover { border-color: var(--primary); color: var(--primary); }
+.btn-icon-file:hover { border-color: var(--primary); color: var(--primary-text); }
 
 .btn-icon-danger {
   display: inline-flex;
@@ -894,7 +937,7 @@ html[dir="rtl"] .settings-fab {
   border-radius: var(--radius-sm);
   border: none;
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.15s ease, color 0.15s ease;
@@ -953,7 +996,7 @@ html[dir="rtl"] .settings-fab {
   height: 38px;
   border-radius: var(--radius-md);
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-text);
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -977,10 +1020,13 @@ html[dir="rtl"] .settings-fab {
   flex-wrap: wrap;
 }
 .badge-chip {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
-  border-radius: 999px;
+  /* 12px is still a pill on one line; a symbol that wraps (narrow phones) stays inside its border */
+  border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-secondary);
@@ -1093,6 +1139,8 @@ html[dir="rtl"] .settings-fab {
   justify-content: center;
   gap: 6px;
   min-height: 220px;
+  padding: 0 16px;
+  text-align: center;
   border-radius: var(--radius-lg);
   background: linear-gradient(145deg, #0f1420 0%, #1a2130 100%);
   color: rgba(255, 255, 255, 0.55);
@@ -1113,3 +1161,167 @@ html[dir="rtl"] .settings-fab {
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.45);
 }
+
+/* ── Keyboard focus ─────────────────────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+.btn-icon-file:focus-within {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px;
+}
+/* The hidden file input lives inside its label: keep it anchored there. */
+.btn-icon-file { position: relative; }
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Progress indicators still have to move. */
+  .btn-spinner, .loading-ring, .login-spinner {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* ── Dialogs in dark mode ───────────────────────────────────────────────── */
+body.dark-mode .swal2-popup { background: var(--surface) !important; border: 1px solid var(--border); }
+body.dark-mode .swal2-title,
+body.dark-mode .swal2-html-container { color: var(--text-primary) !important; }
+
+/* ── Layout fixes (2026-12-25) ─────────────────────────────────────────── */
+/* The template gives the first nav item a wider margin than the rest. */
+body:not(.sidebar-mini) .sidebar .sidebar-wrapper .nav li:first-child > a { margin: 0 4px; }
+/* The logo block has its own border; the template's extra rule doubled it. */
+.sidebar .logo::after,
+.off-canvas-sidebar .logo::after { display: none !important; }
+/* Links styled as buttons are not underlined. */
+a.btn-modern, a.btn-modern:hover, a.btn-modern:focus { text-decoration: none; }
+/* Text button inside a sentence ("Try again"). */
+.btn-link-inline { background: none; border: 0; padding: 0; font: inherit; color: var(--primary-text); text-decoration: underline; cursor: pointer; }
+.search-bar input { min-width: 0; }
+.sort-select { flex: 0 0 auto; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.sort-select option { background: var(--surface); color: var(--text-primary); }
+@media (max-width: 991px) {
+  /* Centre the hamburger bars in their button and keep the title off it. */
+  .navbar .navbar-toggle .navbar-toggler { padding: 0; margin-right: 12px; }
+  .navbar .navbar-toggle .navbar-toggler .navbar-toggler-bar { margin-left: auto; margin-right: auto; }
+}
+/* Room to scroll the last row clear of the floating settings button (every width: it floats on desktop too). */
+.main-panel { padding-bottom: 88px; }
+@media (max-width: 575px) {
+  /* File names need the whole row; Download and Delete go underneath. */
+  .file-list .modern-list-item { flex-wrap: wrap; justify-content: flex-end; }
+  .file-list .modern-list-main { flex-basis: calc(100% - 52px); }
+  .file-list .modern-list-title { overflow-wrap: anywhere; }
+  /* The sort menu takes its own line so the filter box stays readable. */
+  .search-bar { flex-wrap: wrap; }
+  .search-bar .sort-select { flex-basis: 100%; }
+}
+@media (max-width: 389px) {
+  /* Narrow phones: option symbols need the whole row; Add goes underneath. */
+  .search-results .modern-list-item { flex-wrap: wrap; justify-content: flex-end; }
+  .search-results .modern-list-main { flex-basis: 100%; }
+}
+@media (max-width: 991px) {
+  /* The three-dot menu: theme and logout side by side at the right. */
+  .navbar .navbar-collapse.show,
+  .navbar .navbar-collapse.collapsing { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+}
+/* Placeholder rows while a list loads. */
+.skeleton-list { display: flex; flex-direction: column; gap: 8px; }
+.skeleton-row {
+  height: 68px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--surface-secondary) 25%, var(--surface-hover) 50%, var(--surface-secondary) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+@keyframes skeleton-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.video-error { color: var(--danger); font-size: 0.875rem; margin: -8px 0 16px; }
+/* Right-to-left on phones: the drawer lives off the right edge, not the left. */
+@media (max-width: 991px) {
+  /* the desktop side margin would shift the panel again once the open menu pins it */
+  html[dir="rtl"] .main-panel,
+  html[dir="rtl"] body.sidebar-mini .main-panel { margin-right: 0; }
+  html[dir="rtl"] .sidebar { transform: translate3d(260px, 0, 0); }
+  html[dir="rtl"].nav-open .sidebar { transform: none; }
+  html[dir="rtl"].nav-open .main-panel { transform: translate3d(-260px, 0, 0); }
+}
+/* Right-to-left: the menu list keeps the browser's 40px start padding (only the left side is reset). */
+html[dir="rtl"] .sidebar .nav { padding-right: 0; }
+html[dir="rtl"] body.sidebar-mini .sidebar .nav li > a i { margin-left: 0; }
+/* The phone drawer is full width with "mini" saved, so even out the first item there too. */
+@media (max-width: 991px) {
+  body.sidebar-mini .sidebar .sidebar-wrapper .nav li:first-child > a { margin: 0 4px; }
+}
+/* Phone menu: the navbar adds .close-layer to the page for "tap outside to close", but it had no size. */
+@media (max-width: 991px) {
+  .main-panel > .close-layer { position: absolute; inset: 0; min-height: 100vh; z-index: 1029; }
+}
+/* Phones: drop the identical decorative row icon so long option symbols fit on one line. */
+@media (max-width: 575px) {
+  .modern-list:not(.file-list) .modern-list-icon { display: none; }
+}
+
+/* Dialog messages are set as text; keep their line breaks. */
+.swal2-html-container { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Accent colour as text: darkened on light surfaces, lightened on dark ones (WCAG 4.5:1).
+   Declared on body so it follows the accent set on <html>. */
+body { --primary-text: color-mix(in srgb, var(--primary) 66%, #000); }
+body.dark-mode { --primary-text: color-mix(in srgb, var(--primary) 55%, #fff); }
+
+/* Closed phone menu: its off-screen links must not take Tab stops. The sidebar's existing
+   transition covers visibility, so it still slides out before hiding. */
+@media (max-width: 991px) {
+  .sidebar { visibility: hidden; }
+  html.nav-open .sidebar { visibility: visible; }
+}
+
+/* Dialogs must cover the floating settings button (z-index 1300) and drawer. */
+.swal2-container { z-index: 1500 !important; }
+
+/* The empty player behind .video-placeholder showed as a strip and shadow around it. */
+.video-placeholder + vg-player { visibility: hidden; }
+/* A card that is only its header (dashboard greeting) needs no divider under it. */
+.page-card > .page-card-header:last-child { border-bottom: 0; }
+.search-bar input { text-overflow: ellipsis; }
+
+/* Small helper lines: CSV column hint, loaded video, Caps Lock warning. */
+.csv-hint { margin-bottom: 16px; overflow-wrap: anywhere; }
+.csv-hint code { color: var(--text-primary); background: none; padding: 0; }
+.now-loaded { margin-bottom: 12px; overflow-wrap: anywhere; }
+.now-loaded:empty { margin: 0; }
+.login-field-hint { margin: 6px 0 0; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.login-field-hint:empty { margin: 0; }
+
+/* Phone three-dot menu: the icon buttons carry a text label there. */
+.nav-btn-label { margin-inline-start: 8px; font-size: 0.85rem; font-weight: 600; }
+
+@media (max-width: 991.98px) {
+  .theme-toggle button { display: inline-flex; align-items: center; }
+}
+
+/* Right-to-left: the menu icons and logo sit next to their labels (the template floats them left). */
+html[dir="rtl"] .sidebar .nav li > a i,
+html[dir="rtl"] .sidebar .logo a.logo-mini { float: right; }
+/* English sentences keep their word order and punctuation in a right-to-left layout. The explicit
+   "right" keeps them aligned as before (centred blocks still set their own alignment). */
+html[dir="rtl"] body { text-align: right; }
+html[dir="rtl"] p,
+html[dir="rtl"] .swal2-title,
+html[dir="rtl"] .swal2-html-container,
+html[dir="rtl"] .swal2-styled,
+html[dir="rtl"] .toast-title,
+html[dir="rtl"] .toast-message { unicode-bidi: plaintext; }
+/* Toast icon on the reading side. */
+html[dir="rtl"] .toast-container .ngx-toastr { background-position: right 15px center; padding: 15px 50px 15px 15px; }
+/* The same for placeholders ("...Search by stock name" otherwise). */
+html[dir="rtl"] input::placeholder { unicode-bidi: plaintext; text-align: right; }
+/* Collapsed sidebar: the logo floats, so its block had no height and the divider line crossed the icon. */
+.sidebar .logo { display: flow-root; }
